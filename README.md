@@ -144,6 +144,16 @@ Source: APWA "Guidelines for Uniform Temporary Marking of Underground Facilities
 - Diamond saw cutting a control-joint groove in asphalt
 - Portable restrooms
 
+## Building geometry: not applicable here
+
+[avioweave/avioweave-buildings](https://git.lewismoten.com/lewismoten/avioweave-buildings) (private Forgejo
+repo; not yet on GitHub) now has catalog types for police/fire/jail/prison/hospital stations and a park
+`gatehouse` booth. Noting it here for completeness since those new types were added alongside this repo's
+creation: **road-work has no police/fire/jail/hospital/gatehouse building in its own scope** (job trailers and
+portable restrooms above are road-work props, not stationary facility buildings), so there is nothing to
+redirect — this repo should keep using `@avioweave/signs`/`@avioweave/materials`/`@avioweave/surfaces` as
+already documented above and does not need avioweave-buildings for anything in its current wishlist.
+
 ## Open questions
 
 - Does the matrix message board's LED display belong here permanently, or should the reconfigurable
