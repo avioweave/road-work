@@ -1,7 +1,5 @@
 # AvioWeave Road Work
 
-> **Working codename — not yet confirmed by Lewis.**
-
 Work zones for the AvioWeave family: the traffic-control devices that fence off a road crew, and the
 road/utility work itself going on behind them — for roads built/traced across the family (Trace, Signs,
 Railroad, Sim/Terrain).
