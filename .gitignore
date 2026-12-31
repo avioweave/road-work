@@ -1,0 +1,4 @@
+node_modules/
+docs/screenshots/*.png
+docs/screenshots/results.json
+

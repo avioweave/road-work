@@ -1,0 +1,46 @@
+{
+  "name": "@lewismoten/avioweave-road-work",
+  "version": "0.1.0",
+  "description": "AvioWeave Road Work: procedural work-zone traffic-control props for three.js -- traffic cones, concrete jersey barriers, traffic drums, portable road-work signs and a matrix message board trailer. Part of the AvioWeave family.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser-demo.mjs"
+  },
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "devDependencies": {
+    "three": "^0.170.0"
+  },
+  "keywords": [
+    "avioweave",
+    "three",
+    "threejs",
+    "procedural",
+    "road-work",
+    "traffic-control",
+    "work-zone",
+    "flight-simulator"
+  ],
+  "author": "Lewis Moten",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avioweave/road-work.git"
+  },
+  "bugs": {
+    "url": "https://github.com/avioweave/road-work/issues"
+  },
+  "homepage": "https://github.com/avioweave/road-work#readme"
+}

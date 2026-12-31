@@ -9,6 +9,33 @@ Railroad, Sim/Terrain).
 
 Part of the [AvioWeave](https://github.com/avioweave) family.
 
+## v1: what's actually built
+
+[**Live demo**](https://avioweave.github.io/road-work/) -- the full wishlist below is the long-term vision;
+v1 scopes down to 5 real procedural three.js props, each with distinct geometry, arranged along a short
+road strip:
+
+- **Traffic cone** (`src/cone.js`) -- 18in/28in/36in sizes, tapered cone body, weighted base plate, 1-2
+  retroreflective collar bands.
+- **Jersey barrier, concrete** (`src/jerseyBarrier.js`) -- the real F-shape cross-section (sloped toe, mid
+  break, near-vertical top) extruded along its length, with an optional scuffed/worn surface-streak variant.
+  Also supports `color: 'white' | 'yellow'` tints toward the wishlist's full barrier set.
+- **Traffic drum** (`src/drum.js`) -- tapered barrel, corrugation ribs, two retroreflective bands.
+- **Portable road-work sign on a stand** (`src/sign.js`) -- a diamond panel (its own rotated-square
+  geometry) on a folding A-frame stand.
+- **Matrix message board trailer** (`src/trailer.js`) -- towable chassis, wheels, tow hitch, tilted solar
+  panel, strobe lights, and a real reconfigurable LED matrix (an `InstancedMesh` grid driven by a tiny
+  dot-matrix font) that actually renders whatever message text you pass it.
+
+Install/use: `import { CATALOG, generateProp, buildRoadStrip } from '@lewismoten/avioweave-road-work'`.
+`npm test` runs the unit suite (`test/road-work.test.mjs`); `npm run test:browser` is a Playwright smoke
+test that loads the live demo headless and checks it actually renders.
+
+Everything else in the wishlist/catalog below (barricades, water barriers, orange construction fencing,
+flood lights, flashing signals, the flagger figure, and the entire "work itself" half -- paved/scraped
+surface states, trench/rebar/geotextile geometry, survey gear, hand tools, job trailers, etc.) is **not
+built yet** and stays tracked here as future work.
+
 ## Lewis's wishlist (verbatim)
 
 > For road crews we also need cones, signs, barriers, matrix message board trailer, flood lights,
@@ -106,20 +133,24 @@ not an invented palette:
 
 Source: APWA "Guidelines for Uniform Temporary Marking of Underground Facilities."
 
-## Catalog (planned)
+## Catalog (v1 built, rest planned)
 
 **Traffic control**
-- Cone, traffic drum/pylon
-- Barricade: plastic sawhorse, three-rail, folding, interlocking (orange, white)
-- Jersey barrier: concrete, white, yellow — clean and scuffed/worn variants
-- Water-filled barrier
-- Orange plastic construction fence
-- Matrix message board trailer (towable, solar, strobe/arrow board, reconfigurable face)
-- Flood light (towable light tower / portable floods)
-- Flashing signal (work-in-progress arrow board / beacon)
-- Open-manhole guard rail
-- Hard hat
-- Flagger figure holding a sign-on-pole (sign face/geometry via `@avioweave/signs`)
+- [x] Cone — `src/cone.js`
+- [x] Traffic drum/pylon — `src/drum.js`
+- [ ] Barricade: plastic sawhorse, three-rail, folding, interlocking (orange, white)
+- [x] Jersey barrier: concrete — `src/jerseyBarrier.js` (clean + scuffed/worn variants, white/yellow tints)
+- [ ] Jersey barrier: dedicated white/yellow geometry variants beyond a colour tint
+- [ ] Water-filled barrier
+- [ ] Orange plastic construction fence
+- [x] Matrix message board trailer (towable, solar, strobe/arrow board, reconfigurable LED face) — `src/trailer.js`
+- [ ] Flood light (towable light tower / portable floods)
+- [ ] Flashing signal (work-in-progress arrow board / beacon)
+- [ ] Open-manhole guard rail
+- [ ] Hard hat
+- [x] Portable road-work sign on a stand — `src/sign.js` (generic diamond panel; not yet wired to
+      `@avioweave/signs`' real sign-face catalog)
+- [ ] Flagger figure holding a sign-on-pole (sign face/geometry via `@avioweave/signs`)
 
 **Work in progress / crew equipment**
 - Road surface condition state: paved, scraped/milled, aggregate base, curbwork (geometry/state;

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Road Work demo</title>
+<meta name="description" content="Procedural three.js work-zone props -- traffic cones, a concrete jersey barrier, a traffic drum, a portable road-work sign and a matrix message board trailer -- arranged along a short road strip.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AvioWeave Road Work">
+<meta property="og:description" content="Procedural three.js work-zone props -- traffic cones, a concrete jersey barrier, a traffic drum, a portable road-work sign and a matrix message board trailer.">
+<meta property="og:url" content="https://avioweave.github.io/road-work/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AvioWeave Road Work">
+<meta name="twitter:description" content="Procedural three.js work-zone props arranged along a short road strip.">
+<link rel="stylesheet" href="demo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
+<body>
+<header>
+  <h1>AvioWeave Road Work <small>demo</small></h1>
+  <p class="lede">Five v1 work-zone props along a short road strip. Drag to orbit, right-drag to pan, scroll to
+    zoom. <a href="https://github.com/avioweave/road-work#readme">How this fits the family</a></p>
+</header>
+<main>
+  <figure class="view" id="view">
+    <canvas id="scene" tabindex="0" aria-label="3D view of the road-work props"></canvas>
+    <p class="nogl" hidden>This browser can't draw 3D (no WebGL 2), so the props can't be shown.</p>
+    <output id="stats" class="stats"></output>
+  </figure>
+  <aside class="side">
+    <fieldset class="grp">
+      <legend>View</legend>
+      <label>Scene <select id="viewSel">
+        <option value="strip">Road strip (all 5 props)</option>
+        <option value="single">One prop, close up</option>
+      </select></label>
+    </fieldset>
+    <fieldset class="grp" id="grp-single">
+      <legend>Prop</legend>
+      <label>Type <select id="propSel"></select></label>
+      <label>Seed <input type="number" id="seed" value="7" min="0" step="1"> <button type="button" id="randomize">Randomize</button></label>
+    </fieldset>
+    <fieldset class="grp" id="grp-cone">
+      <legend>Cone</legend>
+      <label>Size <select id="coneSize"><option value="18in">18in</option><option value="28in" selected>28in</option><option value="36in">36in</option></select></label>
+    </fieldset>
+    <fieldset class="grp" id="grp-jersey">
+      <legend>Jersey barrier</legend>
+      <label>Color <select id="barrierColor"><option value="concrete">Concrete</option><option value="white">White</option><option value="yellow">Yellow</option></select></label>
+      <label class="row"><input type="checkbox" id="scuffed"> Scuffed/worn</label>
+    </fieldset>
+    <fieldset class="grp" id="grp-trailer">
+      <legend>Matrix board</legend>
+      <label>Message <input type="text" id="message" value="ROAD WORK>" maxlength="20"></label>
+    </fieldset>
+    <pre id="specOut" class="spec" aria-live="polite"></pre>
+  </aside>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
