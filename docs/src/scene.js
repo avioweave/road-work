@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { CATALOG } from './catalog.js';
 
 export function buildRoadStrip(opts = {}) {
-  const { length = 24, width = 7, laneMarkings = true, seed = 11 } = opts;
+  const { length = 46, width = 7, laneMarkings = true, seed = 11 } = opts;
   const group = new THREE.Group();
   group.name = 'roadStrip';
 

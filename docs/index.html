@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AvioWeave Road Work demo</title>
-<meta name="description" content="Procedural three.js work-zone props -- traffic cones, a concrete jersey barrier, a traffic drum, a portable road-work sign and a matrix message board trailer -- arranged along a short road strip.">
+<meta name="description" content="Procedural three.js work-zone props -- traffic cones, a concrete jersey barrier, a traffic drum, a portable road-work sign, a matrix message board trailer, a geotextile roll, grade stakes, a portable restroom, a flashing arrow board, a flagger paddle sign and a chain-link fence panel -- arranged along a short road strip.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AvioWeave Road Work">
-<meta property="og:description" content="Procedural three.js work-zone props -- traffic cones, a concrete jersey barrier, a traffic drum, a portable road-work sign and a matrix message board trailer.">
+<meta property="og:description" content="Procedural three.js work-zone props: cones, jersey barrier, drum, sign, matrix trailer, geotextile roll, grade stakes, portable restroom, arrow board, flagger paddle, fence panel.">
 <meta property="og:url" content="https://avioweave.github.io/road-work/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AvioWeave Road Work">
@@ -19,7 +19,7 @@
 <body>
 <header>
   <h1>AvioWeave Road Work <small>demo</small></h1>
-  <p class="lede">Five v1 work-zone props along a short road strip. Drag to orbit, right-drag to pan, scroll to
+  <p class="lede">Eleven work-zone props along a short road strip. Drag to orbit, right-drag to pan, scroll to
     zoom. <a href="https://github.com/avioweave/road-work#readme">How this fits the family</a></p>
 </header>
 <main>
@@ -32,7 +32,7 @@
     <fieldset class="grp">
       <legend>View</legend>
       <label>Scene <select id="viewSel">
-        <option value="strip">Road strip (all 5 props)</option>
+        <option value="strip">Road strip (all 11 props)</option>
         <option value="single">One prop, close up</option>
       </select></label>
     </fieldset>
@@ -53,6 +53,22 @@
     <fieldset class="grp" id="grp-trailer">
       <legend>Matrix board</legend>
       <label>Message <input type="text" id="message" value="ROAD WORK>" maxlength="20"></label>
+    </fieldset>
+    <fieldset class="grp" id="grp-arrow">
+      <legend>Arrow board</legend>
+      <label>Pattern <select id="arrowPattern">
+        <option value="arrowRight" selected>Arrow right</option>
+        <option value="arrowLeft">Arrow left</option>
+        <option value="bar">Bar (lane closed)</option>
+        <option value="caution">Caution (4-corner)</option>
+      </select></label>
+    </fieldset>
+    <fieldset class="grp" id="grp-paddle">
+      <legend>Flagger paddle</legend>
+      <label>Face <select id="paddleFace">
+        <option value="stop" selected>STOP (red octagon)</option>
+        <option value="slow">SLOW (orange rectangle)</option>
+      </select></label>
     </fieldset>
     <pre id="specOut" class="spec" aria-live="polite"></pre>
   </aside>

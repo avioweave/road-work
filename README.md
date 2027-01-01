@@ -9,11 +9,10 @@ Railroad, Sim/Terrain).
 
 Part of the [AvioWeave](https://github.com/avioweave) family.
 
-## v1: what's actually built
+## v2: what's actually built
 
 [**Live demo**](https://avioweave.github.io/road-work/) -- the full wishlist below is the long-term vision;
-v1 scopes down to 5 real procedural three.js props, each with distinct geometry, arranged along a short
-road strip:
+v2 ships 11 real procedural three.js props, each with distinct geometry, arranged along a road strip:
 
 - **Traffic cone** (`src/cone.js`) -- 18in/28in/36in sizes, tapered cone body, weighted base plate, 1-2
   retroreflective collar bands.
@@ -26,15 +25,32 @@ road strip:
 - **Matrix message board trailer** (`src/trailer.js`) -- towable chassis, wheels, tow hitch, tilted solar
   panel, strobe lights, and a real reconfigurable LED matrix (an `InstancedMesh` grid driven by a tiny
   dot-matrix font) that actually renders whatever message text you pass it.
+- **Geotextile fabric roll** (`src/geotextileRoll.js`) -- a rolled length of woven/non-woven fabric with a
+  hollow cardboard core visible at both ends, a shrink-wrap skin, a printed label band, and a short
+  unrolled flap peeling onto the ground. Three stock width variants (`lengthKey`).
+- **Grade stake** (`src/gradeStake.js`) -- a square wooden survey stake with a chiseled 4-sided pointed
+  tip, a painted grade/elevation band, and a flagging-tape ribbon; `generateGradeStakeCluster` places
+  2+ stakes with a taut string hub-line run between them.
+- **Portable restroom** (`src/portableRestroom.js`) -- a draft-tapered molded-plastic single-stall unit
+  with a proud-mounted door, slide-lock occupied/vacant indicator, roof vent stack + louvers, and a rear
+  service hatch.
+- **Flashing arrow board / WIP signal** (`src/arrowBoard.js`) -- a skid-mounted (not wheeled) amber-lamp
+  panel with 4 real lamp patterns (`arrowRight`/`arrowLeft`/`bar`/`caution`), distinct from the matrix
+  trailer's alphanumeric board and wheeled chassis.
+- **Flagger paddle sign** (`src/flaggerPaddle.js`) -- a double-faced handheld paddle (octagonal red STOP
+  one side, rectangular orange SLOW the other, same pole) with an optional rigged flagger figure holding it.
+- **Temporary chain-link fence panel** (`src/fencePanel.js`) -- a tube-steel frame with a real interwoven
+  diamond chain-link lattice built from two `InstancedMesh` families of diagonal bars, on free-standing
+  concrete feet.
 
 Install/use: `import { CATALOG, generateProp, buildRoadStrip } from '@lewismoten/avioweave-road-work'`.
 `npm test` runs the unit suite (`test/road-work.test.mjs`); `npm run test:browser` is a Playwright smoke
 test that loads the live demo headless and checks it actually renders.
 
 Everything else in the wishlist/catalog below (barricades, water barriers, orange construction fencing,
-flood lights, flashing signals, the flagger figure, and the entire "work itself" half -- paved/scraped
-surface states, trench/rebar/geotextile geometry, survey gear, hand tools, job trailers, etc.) is **not
-built yet** and stays tracked here as future work.
+flood lights, the full road-surface-condition states -- paved/scraped surface, trench/rebar geometry,
+survey instruments, hand tools, job trailers, etc.) is **not built yet** and stays tracked here as future
+work.
 
 ## Lewis's wishlist (verbatim)
 
@@ -142,26 +158,27 @@ Source: APWA "Guidelines for Uniform Temporary Marking of Underground Facilities
 - [x] Jersey barrier: concrete — `src/jerseyBarrier.js` (clean + scuffed/worn variants, white/yellow tints)
 - [ ] Jersey barrier: dedicated white/yellow geometry variants beyond a colour tint
 - [ ] Water-filled barrier
-- [ ] Orange plastic construction fence
+- [x] Temporary chain-link fence panel — `src/fencePanel.js`
+- [ ] Orange plastic construction fence (non-chain-link variant)
 - [x] Matrix message board trailer (towable, solar, strobe/arrow board, reconfigurable LED face) — `src/trailer.js`
 - [ ] Flood light (towable light tower / portable floods)
-- [ ] Flashing signal (work-in-progress arrow board / beacon)
+- [x] Flashing arrow board / WIP signal (skid-mounted amber lamp panel) — `src/arrowBoard.js`
 - [ ] Open-manhole guard rail
 - [ ] Hard hat
 - [x] Portable road-work sign on a stand — `src/sign.js` (generic diamond panel; not yet wired to
       `@avioweave/signs`' real sign-face catalog)
-- [ ] Flagger figure holding a sign-on-pole (sign face/geometry via `@avioweave/signs`)
+- [x] Flagger paddle sign (STOP/SLOW double-faced handheld, optional figure) — `src/flaggerPaddle.js`
 
 **Work in progress / crew equipment**
 - Road surface condition state: paved, scraped/milled, aggregate base, curbwork (geometry/state;
   look via `@avioweave/materials` + `@avioweave/surfaces`)
 - Asphalt mid-lay with tack coat (state/sheen parameter over Materials' asphalt)
 - Concrete mid-pour with exposed reinforcement (rebar mesh over Materials' concrete)
-- Geotextiles and geogrids
+- [x] Geotextile fabric roll — `src/geotextileRoll.js` (geogrid roll variant still planned)
 - Stormwater structures (inlets, catch basins)
 - Utility conduits and pipes
 - Utility-locate spray markings (APWA colors, above)
-- Grade stakes and hub lines
+- [x] Grade stake and hub line — `src/gradeStake.js` (`generateGradeStakeCluster` for the string line)
 - Survey instruments
 - Field-testing equipment
 - Compact power equipment
@@ -174,7 +191,7 @@ Source: APWA "Guidelines for Uniform Temporary Marking of Underground Facilities
 - Open/dug-through road trench
 - Jackhammer
 - Diamond saw cutting a control-joint groove in asphalt
-- Portable restrooms
+- [x] Portable restroom — `src/portableRestroom.js`
 
 ## Open questions
 

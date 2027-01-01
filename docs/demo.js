@@ -46,12 +46,14 @@ scene.add(content);
 for (const k of PROP_KEYS) { const o = document.createElement('option'); o.value = k; o.textContent = CATALOG[k].label; $('propSel').append(o); }
 $('propSel').value = 'cone';
 
-let state = { view: 'strip', prop: 'cone', seed: 7, coneSize: '28in', barrierColor: 'concrete', scuffed: false, message: 'ROAD WORK>' };
+let state = { view: 'strip', prop: 'cone', seed: 7, coneSize: '28in', barrierColor: 'concrete', scuffed: false, message: 'ROAD WORK>', arrowPattern: 'arrowRight', paddleFace: 'stop' };
 
 function syncGroupVisibility() {
   $('grp-cone').hidden = !(state.view === 'single' && state.prop === 'cone');
   $('grp-jersey').hidden = !(state.view === 'single' && state.prop === 'jerseyBarrier');
   $('grp-trailer').hidden = !(state.view === 'single' && state.prop === 'matrixTrailer');
+  $('grp-arrow').hidden = !(state.view === 'single' && state.prop === 'arrowBoard');
+  $('grp-paddle').hidden = !(state.view === 'single' && state.prop === 'flaggerPaddle');
   $('grp-single').hidden = state.view !== 'single';
 }
 
@@ -62,13 +64,15 @@ function rebuild() {
     const strip = buildRoadStrip({ seed: state.seed });
     content.add(strip);
     specInfo = { view: 'strip', props: strip.userData.placed.map((p) => p.key) };
-    camera.position.set(10, 6, 14);
+    camera.position.set(17, 10, 24);
     controls.target.set(0, 0.6, 0);
   } else {
     const opts = { seed: state.seed };
     if (state.prop === 'cone') opts.size = state.coneSize;
     if (state.prop === 'jerseyBarrier') { opts.color = state.barrierColor; opts.scuffed = state.scuffed; }
     if (state.prop === 'matrixTrailer') opts.message = state.message;
+    if (state.prop === 'arrowBoard') opts.pattern = state.arrowPattern;
+    if (state.prop === 'flaggerPaddle') opts.face = state.paddleFace;
     const prop = generateProp(state.prop, opts);
     content.add(prop);
     const box = new THREE.Box3().setFromObject(prop);
@@ -91,6 +95,8 @@ $('coneSize').addEventListener('change', () => { state.coneSize = $('coneSize').
 $('barrierColor').addEventListener('change', () => { state.barrierColor = $('barrierColor').value; rebuild(); });
 $('scuffed').addEventListener('change', () => { state.scuffed = $('scuffed').checked; rebuild(); });
 $('message').addEventListener('input', () => { state.message = $('message').value || ' '; rebuild(); });
+$('arrowPattern').addEventListener('change', () => { state.arrowPattern = $('arrowPattern').value; rebuild(); });
+$('paddleFace').addEventListener('change', () => { state.paddleFace = $('paddleFace').value; rebuild(); });
 $('randomize').addEventListener('click', () => { state.seed = Math.floor(Math.random() * 10000); $('seed').value = state.seed; rebuild(); });
 
 rebuild();
