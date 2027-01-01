@@ -47,6 +47,8 @@ const shot = async (name, set, extra) => {
 
 await shot('strip-overview', { view: 'strip', seed: 11 }, { look: [[12, 7, 16], [0, 0.6, 0]] });
 await shot('strip-close', { view: 'strip', seed: 3 }, { look: [[2, 1.4, 3], [0, 0.4, 0]] });
+await shot('taper-overview', { view: 'taper', seed: 20, taperSpeed: 35 }, { look: [[18, 12, 15], [6, 0.6, -20]] });
+await shot('taper-highway-speed', { view: 'taper', seed: 20, taperSpeed: 55 }, { look: [[18, 12, 15], [6, 0.6, -20]] });
 for (const k of await page.evaluate(() => window.demo.types)) {
   await shot('single-' + k, { view: 'single', prop: k, seed: 7 });
 }

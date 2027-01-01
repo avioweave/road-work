@@ -33,7 +33,20 @@
       <legend>View</legend>
       <label>Scene <select id="viewSel">
         <option value="strip">Road strip (all 11 props)</option>
+        <option value="taper">Work zone taper (MUTCD-style)</option>
         <option value="single">One prop, close up</option>
+      </select></label>
+    </fieldset>
+    <fieldset class="grp" id="grp-taper">
+      <legend>Work zone taper</legend>
+      <label>Posted speed (mph) <input type="number" id="taperSpeed" value="35" min="15" max="70" step="5"></label>
+      <label>Channelizing device <select id="taperDevice">
+        <option value="cone" selected>Cones</option>
+        <option value="drum">Drums</option>
+      </select></label>
+      <label>Work-area enclosure <select id="taperBarrier">
+        <option value="jerseyBarrier" selected>Jersey barrier</option>
+        <option value="fencePanel">Chain-link fence</option>
       </select></label>
     </fieldset>
     <fieldset class="grp" id="grp-single">

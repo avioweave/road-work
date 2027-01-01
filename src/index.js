@@ -15,3 +15,4 @@ export { generateFencePanel } from './fencePanel.js';
 export { makeRng, hashString } from './rng.js';
 export { CATALOG, PROP_KEYS, generateProp } from './catalog.js';
 export { buildRoadStrip } from './scene.js';
+export { buildWorkZoneTaper, taperLengthFt, deviceSpacingFt } from './workZone.js';

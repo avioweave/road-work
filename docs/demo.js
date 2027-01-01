@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
-import { CATALOG, PROP_KEYS, generateProp, buildRoadStrip } from './src/index.js';
+import { CATALOG, PROP_KEYS, generateProp, buildRoadStrip, buildWorkZoneTaper } from './src/index.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('scene');
@@ -46,7 +46,7 @@ scene.add(content);
 for (const k of PROP_KEYS) { const o = document.createElement('option'); o.value = k; o.textContent = CATALOG[k].label; $('propSel').append(o); }
 $('propSel').value = 'cone';
 
-let state = { view: 'strip', prop: 'cone', seed: 7, coneSize: '28in', barrierColor: 'concrete', scuffed: false, message: 'ROAD WORK>', arrowPattern: 'arrowRight', paddleFace: 'stop' };
+let state = { view: 'strip', prop: 'cone', seed: 7, coneSize: '28in', barrierColor: 'concrete', scuffed: false, message: 'ROAD WORK>', arrowPattern: 'arrowRight', paddleFace: 'stop', taperSpeed: 35, taperDevice: 'cone', taperBarrier: 'jerseyBarrier' };
 
 function syncGroupVisibility() {
   $('grp-cone').hidden = !(state.view === 'single' && state.prop === 'cone');
@@ -55,6 +55,7 @@ function syncGroupVisibility() {
   $('grp-arrow').hidden = !(state.view === 'single' && state.prop === 'arrowBoard');
   $('grp-paddle').hidden = !(state.view === 'single' && state.prop === 'flaggerPaddle');
   $('grp-single').hidden = state.view !== 'single';
+  $('grp-taper').hidden = state.view !== 'taper';
 }
 
 function rebuild() {
@@ -66,6 +67,19 @@ function rebuild() {
     specInfo = { view: 'strip', props: strip.userData.placed.map((p) => p.key) };
     camera.position.set(17, 10, 24);
     controls.target.set(0, 0.6, 0);
+  } else if (state.view === 'taper') {
+    const taper = buildWorkZoneTaper({
+      seed: state.seed, speedMph: state.taperSpeed, device: state.taperDevice, barrier: state.taperBarrier,
+    });
+    content.add(taper);
+    const wz = taper.userData.workZone;
+    specInfo = {
+      view: 'taper', speedMph: wz.speedMph, taperLengthFt: Math.round(wz.taperLengthFt),
+      useFlagger: wz.useFlagger, useArrowBoard: wz.useArrowBoard,
+      deviceCounts: { taper: wz.taperCount, tangent: wz.tangentCount },
+    };
+    camera.position.set(14, 12, 20);
+    controls.target.set(2, 0.6, -20);
   } else {
     const opts = { seed: state.seed };
     if (state.prop === 'cone') opts.size = state.coneSize;
@@ -97,6 +111,9 @@ $('scuffed').addEventListener('change', () => { state.scuffed = $('scuffed').che
 $('message').addEventListener('input', () => { state.message = $('message').value || ' '; rebuild(); });
 $('arrowPattern').addEventListener('change', () => { state.arrowPattern = $('arrowPattern').value; rebuild(); });
 $('paddleFace').addEventListener('change', () => { state.paddleFace = $('paddleFace').value; rebuild(); });
+$('taperSpeed').addEventListener('input', () => { state.taperSpeed = Number($('taperSpeed').value) || 35; rebuild(); });
+$('taperDevice').addEventListener('change', () => { state.taperDevice = $('taperDevice').value; rebuild(); });
+$('taperBarrier').addEventListener('change', () => { state.taperBarrier = $('taperBarrier').value; rebuild(); });
 $('randomize').addEventListener('click', () => { state.seed = Math.floor(Math.random() * 10000); $('seed').value = state.seed; rebuild(); });
 
 rebuild();
